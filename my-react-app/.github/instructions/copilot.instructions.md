@@ -45,3 +45,4 @@ Para las pruebas de interactividad web usa Playwright con la herramienta MCP.
 # Notas
 
 1.- Después de terminar un feature, el agente no ejecuta el proyecto, dejalo al usuario.
+2.- Todos los comandos que haces a terminal son en lenguaje de PowerShell.

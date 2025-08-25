@@ -1,73 +1,53 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './Contact.css';
 
 interface ContactProps {}
 
-interface FormData {
+interface ContactMethod {
+  id: number;
   name: string;
-  email: string;
-  subject: string;
-  message: string;
+  icon: string;
+  link: string;
+  isExternal: boolean;
 }
 
 const Contact: React.FC<ContactProps> = () => {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+  // Configuration object for easy customization
+  const contactConfig = {
+    linkedin: 'https://linkedin.com/in/tu-perfil-linkedin', // Configurable
+    github: 'https://github.com/tu-usuario-github', // Configurable
+    email: 'tu-email@gmail.com', // Configurable
+    phone: '+1234567890' // Configurable
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simular envío de formulario
-    try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (error) {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const contactInfo = [
+  const contactMethods: ContactMethod[] = [
     {
-      icon: '📧',
-      title: 'Email',
-      value: 'juan.carlos@email.com',
-      link: 'mailto:juan.carlos@email.com'
-    },
-    {
-      icon: '📱',
-      title: 'WhatsApp',
-      value: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
-    },
-    {
+      id: 1,
+      name: 'LinkedIn',
       icon: '💼',
-      title: 'LinkedIn',
-      value: '/juancarlosguzman',
-      link: 'https://linkedin.com/in/juancarlosguzman'
+      link: contactConfig.linkedin,
+      isExternal: true
     },
     {
+      id: 2,
+      name: 'GitHub',
       icon: '🐙',
-      title: 'GitHub',
-      value: '/juancguzman',
-      link: 'https://github.com/juancguzman'
+      link: contactConfig.github,
+      isExternal: true
+    },
+    {
+      id: 3,
+      name: 'Outlook',
+      icon: '�',
+      link: `mailto:${contactConfig.email}`,
+      isExternal: true
+    },
+    {
+      id: 4,
+      name: 'Teléfono',
+      icon: '📱',
+      link: `tel:${contactConfig.phone}`,
+      isExternal: false
     }
   ];
 
@@ -76,7 +56,7 @@ const Contact: React.FC<ContactProps> = () => {
       <div className="container">
         <div className="contact-header">
           <h2 className="section-title fade-in-up">
-            Trabajemos <span className="gradient-text">Juntos</span>
+            <span className="gradient-text">Contactame</span>
           </h2>
           <p className="section-subtitle fade-in-up">
             ¿Tienes un proyecto en mente? Me encantaría escuchar tus ideas y ayudarte a hacerlas realidad
@@ -84,118 +64,29 @@ const Contact: React.FC<ContactProps> = () => {
         </div>
         
         <div className="contact-content">
-          <div className="contact-info fade-in-left">
-            <h3 className="info-title">Información de Contacto</h3>
-            <p className="info-description">
-              Estoy disponible para proyectos freelance y oportunidades de colaboración. 
-              No dudes en contactarme por cualquiera de estos medios.
-            </p>
-            
-            <div className="contact-methods">
-              {contactInfo.map((item, index) => (
-                <a 
-                  key={index}
-                  href={item.link}
-                  className="contact-method"
-                  target={item.link.startsWith('http') ? '_blank' : '_self'}
-                  rel={item.link.startsWith('http') ? 'noopener noreferrer' : ''}
+          <div className="contact-buttons-container fade-in-up">
+            <div className="contact-buttons-grid">
+              {contactMethods.map((method) => (
+                <a
+                  key={method.id}
+                  href={method.link}
+                  className="contact-button"
+                  target={method.isExternal ? '_blank' : '_self'}
+                  rel={method.isExternal ? 'noopener noreferrer' : ''}
+                  aria-label={`Contactar por ${method.name}`}
                 >
-                  <div className="method-icon">{item.icon}</div>
-                  <div className="method-info">
-                    <span className="method-title">{item.title}</span>
-                    <span className="method-value">{item.value}</span>
-                  </div>
+                  <span className="contact-button-icon">{method.icon}</span>
+                  <span className="contact-button-text">{method.name}</span>
                 </a>
               ))}
             </div>
             
-            <div className="availability-status">
-              <div className="status-indicator">
-                <div className="status-dot"></div>
-                <span className="status-text">Disponible para proyectos</span>
-              </div>
+            <div className="contact-note fade-in-up" style={{animationDelay: '0.4s'}}>
+              <p>
+                Estoy disponible para proyectos freelance y colaboraciones. 
+                ¡Hablemos sobre tu próximo proyecto!
+              </p>
             </div>
-          </div>
-          
-          <div className="contact-form-container fade-in-right">
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-group">
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  required
-                  className="form-input"
-                  placeholder=" "
-                />
-                <label htmlFor="name" className="form-label">Nombre</label>
-              </div>
-              
-              <div className="form-group">
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
-                  className="form-input"
-                  placeholder=" "
-                />
-                <label htmlFor="email" className="form-label">Email</label>
-              </div>
-              
-              <div className="form-group">
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  required
-                  className="form-input"
-                  placeholder=" "
-                />
-                <label htmlFor="subject" className="form-label">Asunto</label>
-              </div>
-              
-              <div className="form-group">
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                  className="form-textarea"
-                  placeholder=" "
-                  rows={5}
-                />
-                <label htmlFor="message" className="form-label">Mensaje</label>
-              </div>
-              
-              <button 
-                type="submit" 
-                className={`btn btn-primary submit-btn ${isSubmitting ? 'submitting' : ''}`}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Enviando...' : 'Enviar Mensaje'}
-                {isSubmitting && <div className="loading-spinner"></div>}
-              </button>
-              
-              {submitStatus === 'success' && (
-                <div className="form-message success">
-                  ¡Mensaje enviado exitosamente! Te responderé pronto.
-                </div>
-              )}
-              
-              {submitStatus === 'error' && (
-                <div className="form-message error">
-                  Hubo un error al enviar el mensaje. Inténtalo de nuevo.
-                </div>
-              )}
-            </form>
           </div>
         </div>
       </div>
