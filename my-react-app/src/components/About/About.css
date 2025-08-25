@@ -38,6 +38,62 @@
   margin-bottom: 1.5rem;
 }
 
+.about-badges {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.badge.language {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+}
+
+.badge.status {
+  background: rgba(107, 70, 193, 0.1);
+  border-color: rgba(107, 70, 193, 0.3);
+  color: var(--gradient-start);
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.badge.language:hover {
+  background: rgba(34, 197, 94, 0.15);
+  box-shadow: 0 5px 15px rgba(34, 197, 94, 0.2);
+}
+
+.badge.status:hover {
+  background: rgba(107, 70, 193, 0.15);
+  box-shadow: 0 5px 15px rgba(107, 70, 193, 0.2);
+}
+
+.badge-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.badge-label {
+  font-weight: 600;
+}
+
 .about-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -172,6 +228,20 @@
   
   .section-title {
     font-size: 2.5rem;
+  }
+  
+  .about-badges {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+  
+  .badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .badge-icon {
+    font-size: 1rem;
   }
   
   .about-stats {

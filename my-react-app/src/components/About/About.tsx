@@ -3,7 +3,19 @@ import './About.css';
 
 interface AboutProps {}
 
+interface Badge {
+  id: number;
+  icon: string;
+  label: string;
+  type: 'language' | 'status';
+}
+
 const About: React.FC<AboutProps> = () => {
+  const badges: Badge[] = [
+    { id: 1, icon: '🇪🇸', label: 'Español', type: 'language' },
+    { id: 2, icon: '🇺🇸', label: 'Inglés', type: 'language' },
+    { id: 3, icon: '💼', label: 'Freelance', type: 'status' }
+  ];
   return (
     <section id="sobre-mi" className="about section">
       <div className="container">
@@ -24,6 +36,15 @@ const About: React.FC<AboutProps> = () => {
               los requisitos técnicos, sino que también ofrecen una experiencia de usuario 
               excepcional.
             </p>
+            
+            <div className="about-badges">
+              {badges.map((badge) => (
+                <div key={badge.id} className={`badge ${badge.type}`}>
+                  <span className="badge-icon">{badge.icon}</span>
+                  <span className="badge-label">{badge.label}</span>
+                </div>
+              ))}
+            </div>
             
             <div className="about-stats">
               <div className="stat-item">
