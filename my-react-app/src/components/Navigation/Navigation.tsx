@@ -5,7 +5,6 @@ interface NavigationProps {}
 
 const Navigation: React.FC<NavigationProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('inicio');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,7 +27,6 @@ const Navigation: React.FC<NavigationProps> = () => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(sectionId);
     }
   };
 
@@ -43,7 +41,7 @@ const Navigation: React.FC<NavigationProps> = () => {
           {navItems.map((item) => (
             <li key={item.id} className="nav-item">
               <button
-                className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+                className="nav-link"
                 onClick={() => scrollToSection(item.id)}
               >
                 {item.label}
