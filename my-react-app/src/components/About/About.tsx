@@ -10,11 +10,55 @@ interface Badge {
   type: 'language' | 'status';
 }
 
+interface TimelineEvent {
+  id: number;
+  year: string;
+  title: string;
+  description: string;
+  icon: string;
+  status: 'completed' | 'current';
+}
+
 const About: React.FC<AboutProps> = () => {
   const badges: Badge[] = [
-    { id: 1, icon: '🇪🇸', label: 'Español', type: 'language' },
-    { id: 2, icon: '🇺🇸', label: 'Inglés', type: 'language' },
+    { id: 1, icon: 'ES', label: 'Español', type: 'language' },
+    { id: 2, icon: 'EN', label: 'Inglés', type: 'language' },
     { id: 3, icon: '💼', label: 'Freelance', type: 'status' }
+  ];
+
+  const timelineEvents: TimelineEvent[] = [
+    {
+      id: 1,
+      year: '2020',
+      title: 'Inicio en la Programación',
+      description: 'Estudiando en la preparatoria CBTIS 103 en la especialidad de Programación',
+      icon: '🎓',
+      status: 'completed'
+    },
+    {
+      id: 2,
+      year: '2023',
+      title: 'Carrera Universitaria',
+      description: 'Ingresando en la carrera de ISC en la UAT',
+      icon: '🏛️',
+      status: 'completed'
+    },
+    {
+      id: 3,
+      year: '2024',
+      title: 'Primer Gran Proyecto',
+      description: 'Una página web para una clínica',
+      icon: '🚀',
+      status: 'completed'
+    },
+    {
+      id: 4,
+      year: 'Actualidad',
+      title: 'Desarrollador Freelance',
+      description: 'Creando soluciones web innovadoras',
+      icon: '💻',
+      status: 'current'
+    }
   ];
   return (
     <section id="sobre-mi" className="about section">
@@ -55,48 +99,26 @@ const About: React.FC<AboutProps> = () => {
                 <span className="stat-number gradient-text">50+</span>
                 <span className="stat-label">Proyectos Completados</span>
               </div>
-              <div className="stat-item">
-                <span className="stat-number gradient-text">100%</span>
-                <span className="stat-label">Satisfacción del Cliente</span>
-              </div>
             </div>
           </div>
           
           <div className="about-visual fade-in-right">
-            <div className="about-card">
-              <div className="card-header">
-                <div className="card-dots">
-                  <span className="dot red"></span>
-                  <span className="dot yellow"></span>
-                  <span className="dot green"></span>
-                </div>
-                <span className="card-title">about-me.json</span>
-              </div>
-              <div className="card-body">
-                <div className="code-content">
-                  <div className="json-line">{"{"}</div>
-                  <div className="json-line indent">
-                    <span className="json-key">"name"</span>: 
-                    <span className="json-string">"Juan Carlos Guzmán"</span>,
+            <div className="timeline-container">
+              <h3 className="timeline-title">Mi Trayectoria</h3>
+              <div className="timeline">
+                {timelineEvents.map((event, index) => (
+                  <div key={event.id} className={`timeline-item ${event.status}`}>
+                    <div className="timeline-dot">
+                      <span className="timeline-icon">{event.icon}</span>
+                    </div>
+                    <div className="timeline-content">
+                      <div className="timeline-year">{event.year}</div>
+                      <h4 className="timeline-event-title">{event.title}</h4>
+                      <p className="timeline-description">{event.description}</p>
+                    </div>
+                    {index < timelineEvents.length - 1 && <div className="timeline-line"></div>}
                   </div>
-                  <div className="json-line indent">
-                    <span className="json-key">"role"</span>: 
-                    <span className="json-string">"Freelance Developer"</span>,
-                  </div>
-                  <div className="json-line indent">
-                    <span className="json-key">"experience"</span>: 
-                    <span className="json-string">"3+ years"</span>,
-                  </div>
-                  <div className="json-line indent">
-                    <span className="json-key">"location"</span>: 
-                    <span className="json-string">"Remote"</span>,
-                  </div>
-                  <div className="json-line indent">
-                    <span className="json-key">"available"</span>: 
-                    <span className="json-boolean">true</span>
-                  </div>
-                  <div className="json-line">{"}"}</div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
