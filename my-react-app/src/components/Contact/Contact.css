@@ -91,6 +91,31 @@
 .contact-button-icon {
   font-size: 2.2rem;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-button:hover .contact-button-icon {
+  transform: scale(1.1);
+}
+
+/* Colores específicos para cada plataforma */
+.contact-button:hover .contact-button-icon svg[data-icon="linkedin"] {
+  color: #0077b5 !important;
+}
+
+.contact-button:hover .contact-button-icon svg[data-icon="github"] {
+  color: #333 !important;
+}
+
+.contact-button:hover .contact-button-icon svg[data-icon="envelope"] {
+  color: #0078d4 !important;
+}
+
+.contact-button:hover .contact-button-icon svg[data-icon="phone"] {
+  color: #25d366 !important;
 }
 
 .contact-button-text {

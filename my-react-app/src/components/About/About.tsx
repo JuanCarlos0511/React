@@ -104,7 +104,6 @@ const About: React.FC<AboutProps> = () => {
           
           <div className="about-visual fade-in-right">
             <div className="timeline-container">
-              <h3 className="timeline-title">Mi Trayectoria</h3>
               <div className="timeline">
                 {timelineEvents.map((event, index) => (
                   <div key={event.id} className={`timeline-item ${event.status}`}>

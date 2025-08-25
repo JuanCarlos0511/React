@@ -131,6 +131,78 @@
   font-size: 2.5rem;
   flex-shrink: 0;
   margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.skill-content:hover .skill-icon {
+  transform: scale(1.1);
+}
+
+/* Colores específicos para cada tecnología */
+.skill-content .skill-icon svg {
+  transition: color 0.3s ease;
+}
+
+/* HTML5 */
+.skill-content:hover .skill-icon svg[data-icon="html5"],
+.skill-content .skill-icon svg[data-icon="html5"]:hover {
+  color: #e34c26 !important;
+}
+
+/* CSS3 */
+.skill-content:hover .skill-icon svg[data-icon="css3-alt"],
+.skill-content .skill-icon svg[data-icon="css3-alt"]:hover {
+  color: #1572b6 !important;
+}
+
+/* JavaScript */
+.skill-content:hover .skill-icon svg[data-icon="js"],
+.skill-content .skill-icon svg[data-icon="js"]:hover {
+  color: #f7df1e !important;
+}
+
+/* React */
+.skill-content:hover .skill-icon svg[data-icon="react"],
+.skill-content .skill-icon svg[data-icon="react"]:hover {
+  color: #61dafb !important;
+}
+
+/* Node.js */
+.skill-content:hover .skill-icon svg[data-icon="node-js"],
+.skill-content .skill-icon svg[data-icon="node-js"]:hover {
+  color: #339933 !important;
+}
+
+/* PHP */
+.skill-content:hover .skill-icon svg[data-icon="php"],
+.skill-content .skill-icon svg[data-icon="php"]:hover {
+  color: #777bb4 !important;
+}
+
+/* Laravel */
+.skill-content:hover .skill-icon svg[data-icon="laravel"],
+.skill-content .skill-icon svg[data-icon="laravel"]:hover {
+  color: #ff2d20 !important;
+}
+
+/* GitHub */
+.skill-content:hover .skill-icon svg[data-icon="github"],
+.skill-content .skill-icon svg[data-icon="github"]:hover {
+  color: #333 !important;
+}
+
+/* Tailwind */
+.skill-content:hover .skill-icon svg[data-icon="tailwind-css"],
+.skill-content .skill-icon svg[data-icon="tailwind-css"]:hover {
+  color: #06b6d4 !important;
+}
+
+/* Default hover effect for all other icons */
+.skill-content:hover .skill-icon svg:not([data-icon]) {
+  color: var(--gradient-start) !important;
 }
 
 .skill-name {

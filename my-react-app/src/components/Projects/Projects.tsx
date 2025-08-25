@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import './Projects.css';
 
 interface Project {
@@ -106,12 +107,12 @@ const Projects: React.FC<ProjectsProps> = () => {
                   <div className="project-links">
                     {project.github && (
                       <a href={project.github} className="project-link" target="_blank" rel="noopener noreferrer">
-                        GitHub
+                        <FaGithub /> GitHub
                       </a>
                     )}
                     {project.demo && (
                       <a href={project.demo} className="project-link" target="_blank" rel="noopener noreferrer">
-                        Demo
+                        <FaExternalLinkAlt /> Demo
                       </a>
                     )}
                   </div>

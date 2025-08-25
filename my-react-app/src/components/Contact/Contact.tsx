@@ -1,4 +1,5 @@
 import React from 'react';
+import { FaLinkedin, FaGithub, FaEnvelope, FaPhone } from 'react-icons/fa';
 import './Contact.css';
 
 interface ContactProps {}
@@ -6,7 +7,7 @@ interface ContactProps {}
 interface ContactMethod {
   id: number;
   name: string;
-  icon: string;
+  icon: React.ComponentType<any>;
   link: string;
   isExternal: boolean;
 }
@@ -24,28 +25,28 @@ const Contact: React.FC<ContactProps> = () => {
     {
       id: 1,
       name: 'LinkedIn',
-      icon: '💼',
+      icon: FaLinkedin,
       link: contactConfig.linkedin,
       isExternal: true
     },
     {
       id: 2,
       name: 'GitHub',
-      icon: '🐙',
+      icon: FaGithub,
       link: contactConfig.github,
       isExternal: true
     },
     {
       id: 3,
       name: 'Outlook',
-      icon: '�',
+      icon: FaEnvelope,
       link: `mailto:${contactConfig.email}`,
       isExternal: true
     },
     {
       id: 4,
       name: 'Teléfono',
-      icon: '📱',
+      icon: FaPhone,
       link: `tel:${contactConfig.phone}`,
       isExternal: false
     }
@@ -75,7 +76,9 @@ const Contact: React.FC<ContactProps> = () => {
                   rel={method.isExternal ? 'noopener noreferrer' : ''}
                   aria-label={`Contactar por ${method.name}`}
                 >
-                  <span className="contact-button-icon">{method.icon}</span>
+                  <span className="contact-button-icon">
+                    <method.icon />
+                  </span>
                   <span className="contact-button-text">{method.name}</span>
                 </a>
               ))}

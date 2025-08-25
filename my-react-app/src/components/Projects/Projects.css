@@ -140,6 +140,13 @@
   font-weight: 600;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(107, 70, 193, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-link svg {
+  font-size: 1rem;
 }
 
 .project-link:hover {
