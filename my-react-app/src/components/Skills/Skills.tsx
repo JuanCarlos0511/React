@@ -4,7 +4,6 @@ import './Skills.css';
 interface Skill {
   id: number;
   name: string;
-  level: number;
   category: string;
   icon: string;
 }
@@ -14,25 +13,32 @@ interface SkillsProps {}
 const Skills: React.FC<SkillsProps> = () => {
   const skills: Skill[] = [
     // Frontend
-    { id: 1, name: 'React', level: 95, category: 'Frontend', icon: '⚛️' },
-    { id: 2, name: 'TypeScript', level: 90, category: 'Frontend', icon: '🔷' },
-    { id: 3, name: 'Vue.js', level: 85, category: 'Frontend', icon: '💚' },
-    { id: 4, name: 'CSS/SASS', level: 92, category: 'Frontend', icon: '🎨' },
+    { id: 1, name: 'HTML5', category: 'Frontend', icon: '🔥' },
+    { id: 2, name: 'CSS3', category: 'Frontend', icon: '💎' },
+    { id: 3, name: 'JavaScript', category: 'Frontend', icon: '⚡' },
+    { id: 4, name: 'ReactJS', category: 'Frontend', icon: '⚛️' },
+    { id: 5, name: 'TailwindCSS', category: 'Frontend', icon: '💨' },
+    { id: 6, name: 'SASS', category: 'Frontend', icon: '🎨' },
     
     // Backend
-    { id: 5, name: 'Node.js', level: 88, category: 'Backend', icon: '🟢' },
-    { id: 6, name: 'Python', level: 85, category: 'Backend', icon: '🐍' },
-    { id: 7, name: 'MongoDB', level: 80, category: 'Backend', icon: '🍃' },
-    { id: 8, name: 'PostgreSQL', level: 82, category: 'Backend', icon: '🐘' },
+    { id: 7, name: 'PHP', category: 'Backend', icon: '🐘' },
+    { id: 8, name: 'Node.js', category: 'Backend', icon: '🟢' },
+    { id: 9, name: 'Laravel', category: 'Backend', icon: '🔴' },
+    { id: 10, name: 'Express.js', category: 'Backend', icon: '🚂' },
+    { id: 11, name: 'MySQL', category: 'Backend', icon: '�' },
+    { id: 12, name: 'MongoDB', category: 'Backend', icon: '🍃' },
+    { id: 13, name: 'Next.js', category: 'Backend', icon: '⬛' },
+    { id: 14, name: 'Nginx', category: 'Backend', icon: '🌐' },
+    { id: 15, name: 'Apache', category: 'Backend', icon: '🪶' },
     
-    // Tools
-    { id: 9, name: 'Git', level: 90, category: 'Tools', icon: '📝' },
-    { id: 10, name: 'Docker', level: 75, category: 'Tools', icon: '🐳' },
-    { id: 11, name: 'AWS', level: 70, category: 'Tools', icon: '☁️' },
-    { id: 12, name: 'Figma', level: 85, category: 'Tools', icon: '🎯' }
+    // Herramientas (Tools)
+    { id: 19, name: 'Git', category: 'Herramientas', icon: '�' },
+    { id: 20, name: 'GitHub', category: 'Herramientas', icon: '🐙' },
+    { id: 21, name: 'Terminal', category: 'Herramientas', icon: '💻' },
+    { id: 22, name: 'VSCode', category: 'Herramientas', icon: '💙' },
+    { id: 23, name: 'npm', category: 'Herramientas', icon: '📦' },
+    { id: 24, name: 'WordPress', category: 'Herramientas', icon: '�' }
   ];
-
-  const categories = ['Frontend', 'Backend', 'Tools'];
 
   return (
     <section id="skills" className="skills section">
@@ -47,44 +53,73 @@ const Skills: React.FC<SkillsProps> = () => {
         </div>
         
         <div className="skills-content">
-          {categories.map((category, categoryIndex) => (
-            <div 
-              key={category} 
-              className="skill-category fade-in-up"
-              style={{animationDelay: `${categoryIndex * 0.2}s`}}
-            >
-              <h3 className="category-title">{category}</h3>
+          <div className="skills-top-row">
+            {/* Frontend */}
+            <div className="skill-category frontend fade-in-up" style={{animationDelay: '0.2s'}}>
+              <h3 className="category-title">Frontend</h3>
               <div className="skills-grid">
                 {skills
-                  .filter(skill => skill.category === category)
+                  .filter(skill => skill.category === 'Frontend')
                   .map((skill, index) => (
                     <div 
                       key={skill.id} 
                       className="skill-item"
-                      style={{animationDelay: `${(categoryIndex * 0.2) + (index * 0.1)}s`}}
+                      style={{animationDelay: `${0.2 + (index * 0.1)}s`}}
                     >
-                      <div className="skill-header">
-                        <div className="skill-info">
-                          <span className="skill-icon">{skill.icon}</span>
-                          <span className="skill-name">{skill.name}</span>
-                        </div>
-                        <span className="skill-percentage">{skill.level}%</span>
-                      </div>
-                      
-                      <div className="skill-bar">
-                        <div 
-                          className="skill-progress"
-                          style={{
-                            width: `${skill.level}%`,
-                            animationDelay: `${(categoryIndex * 0.2) + (index * 0.1) + 0.5}s`
-                          }}
-                        />
+                      <div className="skill-content">
+                        <span className="skill-icon">{skill.icon}</span>
+                        <span className="skill-name">{skill.name}</span>
                       </div>
                     </div>
                   ))}
               </div>
             </div>
-          ))}
+
+            {/* Backend */}
+            <div className="skill-category backend fade-in-up" style={{animationDelay: '0.4s'}}>
+              <h3 className="category-title">Backend</h3>
+              <div className="skills-grid">
+                {skills
+                  .filter(skill => skill.category === 'Backend')
+                  .map((skill, index) => (
+                    <div 
+                      key={skill.id} 
+                      className="skill-item"
+                      style={{animationDelay: `${0.4 + (index * 0.1)}s`}}
+                    >
+                      <div className="skill-content">
+                        <span className="skill-icon">{skill.icon}</span>
+                        <span className="skill-name">{skill.name}</span>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="skills-bottom-row">
+           
+            {/* Herramientas - Full Width */}
+            <div className="skill-category tools fade-in-up" style={{animationDelay: '0.8s'}}>
+              <h3 className="category-title">Herramientas</h3>
+              <div className="skills-grid tools-grid">
+                {skills
+                  .filter(skill => skill.category === 'Herramientas')
+                  .map((skill, index) => (
+                    <div 
+                      key={skill.id} 
+                      className="skill-item"
+                      style={{animationDelay: `${0.8 + (index * 0.1)}s`}}
+                    >
+                      <div className="skill-content">
+                        <span className="skill-icon">{skill.icon}</span>
+                        <span className="skill-name">{skill.name}</span>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          </div>
         </div>
         
         <div className="skills-additional fade-in-up">
